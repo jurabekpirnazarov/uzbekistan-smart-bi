@@ -6,7 +6,6 @@ import { formatValue } from "../format";
 
 // Free basemaps (no token). If they cannot load (offline), a plain background style is used.
 const BASEMAP_LIGHT = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
-const BASEMAP_DARK = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
 const BLANK: StyleSpecification = {
   version: 8,
   sources: {},
@@ -31,10 +30,6 @@ export interface MapViewProps {
   onSelect?: (f: GeoFeature["properties"]) => void;
   height?: number | string;
   interactive?: boolean;
-}
-
-function prefersDark(): boolean {
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
 }
 
 /** Percentile position 0..1 from the rank, so one very large territory does not flatten the rest. */
@@ -102,7 +97,7 @@ export function MapView({
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const map = new maplibregl.Map({
       container: ref.current,
-      style: prefersDark() ? BASEMAP_DARK : BASEMAP_LIGHT,
+      style: BASEMAP_LIGHT,
       bounds: UZ_BOUNDS,
       pitch: extrude ? 45 : 0,
       attributionControl: { compact: true },

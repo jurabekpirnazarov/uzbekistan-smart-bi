@@ -1,5 +1,5 @@
 /* Design direction (PLAN.md Phase 9): Registan tilework palette, one Latin + Cyrillic typeface (Onest),
-   calm layout with the map as the hero. Light and dark themes via prefers-color-scheme. */
+   calm layout with the map as the hero. Light (day) theme only: the system dark mode is ignored. */
 :root {
   --lapis: #1f3f7a;
   --turquoise: #3fb8af;
@@ -14,23 +14,12 @@
   --row-selected: #fdf4e3;
   --accent-text: #1f3f7a;
   --shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  color-scheme: light;
   font-family: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16233b;
-    --surface: #1d2d4a;
-    --border: #2b3d5e;
-    --text: #e8edf5;
-    --muted: #a3b0c4;
-    --row-hover: #233658;
-    --row-selected: #3a3420;
-    --accent-text: #8fd0ca;
-  }
-}
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); }
